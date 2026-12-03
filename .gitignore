@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.venv/
+todo_app/data/
+shorturl_app/data/
