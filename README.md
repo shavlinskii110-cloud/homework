@@ -54,14 +54,17 @@ curl -i http://localhost:8001/<short_id>
 curl http://localhost:8001/stats/<short_id>
 ```
 
-## Публикация
+## Ссылки на опубликованный проект
 
-Создайте свой публичный репозиторий на GitHub и загрузите туда эту папку. Для Docker Hub замените `<логин>` своим именем пользователя:
+- GitHub: https://github.com/shavlinskii110-cloud/homework
+- ToDo Docker Hub: https://hub.docker.com/r/shavushka99/todo-service
+- Short URL Docker Hub: https://hub.docker.com/r/shavushka99/shorturl-service
+
+Образы опубликованы с тегом `latest`. Запуск с Docker Hub:
 
 ```bash
-docker build -t <логин>/todo-service:latest todo_app/
-docker build -t <логин>/shorturl-service:latest shorturl_app/
-docker login
-docker push <логин>/todo-service:latest
-docker push <логин>/shorturl-service:latest
+docker volume create todo_data
+docker volume create shorturl_data
+docker run -d --name todo -p 8000:80 -v todo_data:/app/data shavushka99/todo-service:latest
+docker run -d --name shorturl -p 8001:80 -v shorturl_data:/app/data shavushka99/shorturl-service:latest
 ```
