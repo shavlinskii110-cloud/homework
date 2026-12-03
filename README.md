@@ -1,6 +1,6 @@
 # Два сервиса на FastAPI
 
-Учебный проект: список задач и сокращение ссылок. Каждый сервис — отдельное приложение. Данные хранятся в SQLite.
+Два отдельных приложения: список задач и сокращение ссылок. Данные хранятся в SQLite.
 
 ## Локальный запуск
 
@@ -49,9 +49,9 @@ curl -X PUT http://localhost:8000/items/1 -H 'Content-Type: application/json' -d
 curl -X DELETE http://localhost:8000/items/1
 
 curl -X POST http://localhost:8001/shorten -H 'Content-Type: application/json' -d '{"url":"https://example.com"}'
-# Подставьте short_id из ответа:
-curl -i http://localhost:8001/<short_id>
-curl http://localhost:8001/stats/<short_id>
+# Вместо ABC123 подставьте short_id из ответа:
+curl -i http://localhost:8001/ABC123
+curl http://localhost:8001/stats/ABC123
 ```
 
 ## Ссылки на опубликованный проект
